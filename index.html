@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rwan Da Cunha — Systèmes, Réseaux & Cybersécurité</title>
+  <meta name="description" content="Portfolio de Rwan Da Cunha, étudiant en BTS SIO option SISR à Annecy : administration systèmes Linux/Windows, réseaux Cisco, cybersécurité.">
+  <meta name="author" content="Rwan Da Cunha">
+  <meta name="theme-color" content="#0c0d0c">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rwan Da Cunha — Systèmes, Réseaux & Cybersécurité">
+  <meta property="og:description" content="Étudiant BTS SIO SISR à Annecy. Projets en infrastructure Linux, IoT et web.">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    // Applique le thème avant le rendu pour éviter le flash
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Retour en haut">
+      <span class="nav__mark">RD</span>
+      <span class="nav__name">rwan<span>.dacunha</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#apropos" data-num="01">À propos</a>
+      <a href="#parcours" data-num="02">Parcours</a>
+      <a href="#competences" data-num="03">Compétences</a>
+      <a href="#projets" data-num="04">Projets</a>
+      <a href="#veille" data-num="05">Veille</a>
+      <a href="#contact" data-num="06">Contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn" id="term-open" aria-label="Ouvrir le terminal" title="Terminal (touche T)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Changer de thème" title="Thème clair / sombre">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#apropos"><i>01</i>À propos</a>
+    <a href="#parcours"><i>02</i>Parcours</a>
+    <a href="#competences"><i>03</i>Compétences</a>
+    <a href="#projets"><i>04</i>Projets</a>
+    <a href="#veille"><i>05</i>Veille</a>
+    <a href="#contact"><i>06</i>Contact</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <canvas class="hero__net" id="net" aria-hidden="true"></canvas>
+
+      <div class="hero__inner wrap">
+        <p class="hero__status mono">
+          <span class="dot"></span> BTS SIO · option SISR<span class="hide-sm"> · 2<sup>e</sup> année — Annecy, FR</span>
+        </p>
+
+        <h1 class="hero__title">
+          <span class="line"><span>Rwan</span></span>
+          <span class="line"><span>Da Cunha<em>.</em></span></span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__lead">
+            Je construis, sécurise et maintiens des <em>infrastructures</em> —
+            serveurs Linux & Windows, réseaux Cisco, et tout ce qui fait qu’un SI tient debout.
+          </p>
+
+          <div class="hero__cmd mono" aria-live="polite">
+            <span class="prompt">rwan@sisr:~$</span>
+            <span id="typer"></span><span class="caret"></span>
+          </div>
+
+          <div class="hero__cta">
+            <a href="#projets" class="btn btn--primary">
+              Voir mes projets
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a href="assets/docs/cv-rwan-da-cunha.pdf" class="btn btn--ghost" target="_blank" rel="noopener">
+              Télécharger le CV
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__meta wrap mono" aria-hidden="true">
+        <span>LAT 45.899° N</span>
+        <span>LON 6.129° E</span>
+        <span class="hide-sm">UPTIME <b id="uptime">00:00:00</b></span>
+        <span class="hide-sm">Appuie sur <kbd>T</kbd> pour le terminal</span>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Windows Server</span><i>/</i><span>Active Directory</span><i>/</i><span>Debian</span><i>/</i><span>Cisco IOS</span><i>/</i><span>VLAN</span><i>/</i><span>OSPF</span><i>/</i><span>NAT / PAT</span><i>/</i><span>ACL</span><i>/</i><span>VMware</span><i>/</i><span>PowerShell</span><i>/</i><span>Python</span><i>/</i><span>Apache2</span><i>/</i><span>MariaDB</span><i>/</i><span>TLS</span><i>/</i>
+        <span>Windows Server</span><i>/</i><span>Active Directory</span><i>/</i><span>Debian</span><i>/</i><span>Cisco IOS</span><i>/</i><span>VLAN</span><i>/</i><span>OSPF</span><i>/</i><span>NAT / PAT</span><i>/</i><span>ACL</span><i>/</i><span>VMware</span><i>/</i><span>PowerShell</span><i>/</i><span>Python</span><i>/</i><span>Apache2</span><i>/</i><span>MariaDB</span><i>/</i><span>TLS</span><i>/</i>
+      </div>
+    </div>
+
+    <!-- ================= À PROPOS ================= -->
+    <section class="section" id="apropos">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num mono">01</span>
+          <h2 class="section__title">À propos</h2>
+        </header>
+
+        <div class="about">
+          <div class="about__text reveal">
+            <p class="about__big">
+              Passionné par ce qui se passe <em>sous le capot</em>, je me forme à l’administration
+              des systèmes, des réseaux et à la cybersécurité.
+            </p>
+            <p>
+              Après un Bac STI2D spécialité SIN — où j’ai touché à l’électronique, à l’IoT et au web —
+              j’ai choisi le BTS SIO option SISR au Lycée Saint-Michel d’Annecy pour aller plus loin
+              côté infrastructure : déployer des serveurs, segmenter des réseaux, durcir des configurations
+              et automatiser ce qui peut l’être.
+            </p>
+            <p>
+              Ce qui me plaît : comprendre un problème de bout en bout, du câble jusqu’au service,
+              et documenter proprement la solution pour que d’autres puissent la reproduire.
+            </p>
+          </div>
+
+          <aside class="idcard reveal" aria-label="Fiche d'identité">
+            <div class="idcard__top">
+              <img src="assets/img/rwan.jpg" alt="Portrait de Rwan Da Cunha" width="96" height="128" loading="lazy">
+              <div>
+                <p class="mono idcard__label">// identité</p>
+                <p class="idcard__name">Rwan Da Cunha</p>
+                <p class="idcard__role">Technicien SISR en formation</p>
+              </div>
+            </div>
+            <dl class="idcard__list mono">
+              <div><dt>host</dt><dd>Annecy · Haute-Savoie</dd></div>
+              <div><dt>formation</dt><dd>BTS SIO — SISR</dd></div>
+              <div><dt>école</dt><dd>Lycée Saint-Michel</dd></div>
+              <div><dt>langues</dt><dd>FR · EN · ES</dd></div>
+              <div><dt>hors-ligne</dt><dd>Football · Jeux vidéo</dd></div>
+              <div><dt>status</dt><dd class="ok">● en ligne</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <ul class="stats reveal" aria-label="Chiffres clés">
+          <li><b data-count="3">0</b><span>projets documentés</span></li>
+          <li><b data-count="2">0</b><span>expériences terrain</span></li>
+          <li><b data-count="20" data-suffix="+">0</b><span>technos manipulées</span></li>
+          <li><b data-count="2027">0</b><span>diplôme BTS visé</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PARCOURS ================= -->
+    <section class="section" id="parcours">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num mono">02</span>
+          <h2 class="section__title">Parcours</h2>
+          <div class="tabs" role="tablist" aria-label="Filtrer le parcours">
+            <button role="tab" aria-selected="true" data-filter="all">Tout</button>
+            <button role="tab" aria-selected="false" data-filter="edu">Formation</button>
+            <button role="tab" aria-selected="false" data-filter="pro">Expérience</button>
+          </div>
+        </header>
+
+        <ol class="timeline">
+          <li class="tl reveal" data-type="edu">
+            <span class="tl__date mono">2025 — 2027</span>
+            <div class="tl__body">
+              <h3>BTS SIO — option SISR</h3>
+              <p class="tl__where">Lycée Saint-Michel · Annecy</p>
+              <p>Solutions d’infrastructure, systèmes et réseaux : Windows Server & AD, Linux, Cisco, virtualisation, sécurité.</p>
+            </div>
+            <a class="tl__link" href="https://www.st-michel.fr/formations/etablissement-superieur" target="_blank" rel="noopener" aria-label="Site du Lycée Saint-Michel">↗</a>
+          </li>
+
+          <li class="tl reveal" data-type="pro">
+            <span class="tl__date mono">2026</span>
+            <div class="tl__body">
+              <h3>Stage — PUCCIO Électricité</h3>
+              <p class="tl__where">Annecy</p>
+              <p>Conception et mise en ligne du site vitrine de l’entreprise (réalisations, recrutement, contact), en responsive, déployé sur Netlify.</p>
+            </div>
+            <a class="tl__link" href="https://puccio-electricite-test.netlify.app" target="_blank" rel="noopener" aria-label="Voir le site PUCCIO Électricité">↗</a>
+          </li>
+
+          <li class="tl reveal" data-type="pro">
+            <span class="tl__date mono">Juil. — Août 2025</span>
+            <div class="tl__body">
+              <h3>Électricien</h3>
+              <p class="tl__where">Electric &amp; IT · Genève, Suisse</p>
+              <p>Expérience terrain en électricité et courant faible : rigueur, sécurité, travail en équipe sur chantier.</p>
+            </div>
+          </li>
+
+          <li class="tl reveal" data-type="edu">
+            <span class="tl__date mono">2022 — 2025</span>
+            <div class="tl__body">
+              <h3>Bac STI2D — spécialité SIN</h3>
+              <p class="tl__where">Lycée de l’Albanais · Rumilly</p>
+              <p>Systèmes d’Information et Numérique : électronique, programmation embarquée, projet IoT de ventilation connectée.</p>
+            </div>
+            <a class="tl__link" href="https://albanais.ent.auvergnerhonealpes.fr/" target="_blank" rel="noopener" aria-label="Site du Lycée de l'Albanais">↗</a>
+          </li>
+
+          <li class="tl reveal" data-type="pro">
+            <span class="tl__date mono">2021</span>
+            <div class="tl__body">
+              <h3>Stage d’observation — Maintenance informatique</h3>
+              <p class="tl__where">MAD Informatique · Annecy</p>
+              <p>Première immersion : diagnostic et maintenance de postes, découverte du métier de technicien.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= COMPÉTENCES ================= -->
+    <section class="section" id="competences">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num mono">03</span>
+          <h2 class="section__title">Compétences</h2>
+        </header>
+
+        <div class="skills">
+          <article class="skill reveal">
+            <div class="skill__head">
+              <span class="skill__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></svg>
+              </span>
+              <h3>Systèmes &amp; virtualisation</h3>
+            </div>
+            <ul class="chips">
+              <li>Windows Server</li><li>Active Directory</li><li>GPO</li><li>DNS / DHCP</li>
+              <li>Debian 11/12</li><li>Ubuntu Server</li><li>VMware</li>
+            </ul>
+          </article>
+
+          <article class="skill reveal">
+            <div class="skill__head">
+              <span class="skill__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5.5M12 12l6 5.5"/></svg>
+              </span>
+              <h3>Réseaux</h3>
+            </div>
+            <ul class="chips">
+              <li>Cisco Packet Tracer</li><li>Adressage IP</li><li>VLAN &amp; trunking</li>
+              <li>Routage statique</li><li>OSPF</li><li>NAT / PAT</li>
+            </ul>
+          </article>
+
+          <article class="skill reveal">
+            <div class="skill__head">
+              <span class="skill__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <h3>Sécurité</h3>
+            </div>
+            <ul class="chips">
+              <li>ACL</li><li>Pare-feu &amp; DMZ</li><li>TLS / HTTPS</li>
+              <li>OpenSSL</li><li>Injections SQL</li><li>Veille CVE</li>
+            </ul>
+          </article>
+
+          <article class="skill reveal">
+            <div class="skill__head">
+              <span class="skill__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+              </span>
+              <h3>Scripting &amp; web</h3>
+            </div>
+            <ul class="chips">
+              <li>PowerShell</li><li>Bash</li><li>Python</li><li>SQL</li>
+              <li>PHP</li><li>HTML / CSS / JS</li>
+            </ul>
+          </article>
+
+          <article class="skill reveal">
+            <div class="skill__head">
+              <span class="skill__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>
+              </span>
+              <h3>Services &amp; IoT</h3>
+            </div>
+            <ul class="chips">
+              <li>Apache2</li><li>MariaDB</li><li>phpMyAdmin</li>
+              <li>Raspberry Pi</li><li>ESP32</li><li>Netlify</li>
+            </ul>
+          </article>
+
+          <article class="skill reveal">
+            <div class="skill__head">
+              <span class="skill__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+              </span>
+              <h3>Langues &amp; savoir-être</h3>
+            </div>
+            <ul class="chips">
+              <li>Français — natif</li><li>Anglais — technique</li><li>Espagnol — B2</li>
+              <li>Rigueur</li><li>Documentation</li><li>Travail en équipe</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJETS ================= -->
+    <section class="section" id="projets">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num mono">04</span>
+          <h2 class="section__title">Projets</h2>
+          <p class="section__aside">Trois réalisations, de l’infra au web. Clique pour le détail.</p>
+        </header>
+
+        <div class="projects">
+
+          <article class="project reveal" data-project="lamp">
+            <div class="project__visual project__visual--term" aria-hidden="true">
+              <pre class="mono"><span class="c">$</span> sudo apt install apache2 mariadb-server
+<span class="c">$</span> sudo a2enmod ssl
+<span class="c">$</span> openssl req -x509 -nodes -days 365 \
+    -newkey rsa:2048 ...
+<span class="c">$</span> sudo a2ensite mon_serveur.conf
+<span class="ok">✓ https://172.16.147.130 — OK</span></pre>
+            </div>
+            <div class="project__body">
+              <p class="project__cat mono">Infrastructure Linux · BTS SIO</p>
+              <h3 class="project__title">Serveur web LAMP sécurisé en HTTPS</h3>
+              <p class="project__desc">
+                Déploiement d’une architecture client/serveur sur une VM Ubuntu Server :
+                Apache2, MariaDB, PHP 8.3 et phpMyAdmin, puis chiffrement TLS avec un certificat
+                auto-signé et redirection forcée HTTP → HTTPS.
+              </p>
+              <ul class="project__stack mono">
+                <li>Ubuntu Server</li><li>VMware Fusion</li><li>Apache2</li><li>MariaDB</li><li>OpenSSL</li>
+              </ul>
+              <div class="project__links">
+                <button class="link" data-open="lamp">Détails du projet <span>→</span></button>
+                <a class="link link--muted" href="assets/docs/tp-serveur-lamp-https.pdf" target="_blank" rel="noopener">Compte-rendu PDF <span>↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-project="ventil">
+            <div class="project__visual project__visual--iot" aria-hidden="true">
+              <svg viewBox="0 0 320 200" class="flow">
+                <g class="flow__node"><rect x="10" y="78" width="78" height="44" rx="6"/><text x="49" y="104">ESP32</text></g>
+                <g class="flow__node"><rect x="121" y="78" width="78" height="44" rx="6"/><text x="160" y="98">RPi</text><text x="160" y="112" class="sm">PHP</text></g>
+                <g class="flow__node"><rect x="232" y="78" width="78" height="44" rx="6"/><text x="271" y="104">MySQL</text></g>
+                <path class="flow__link" d="M88 100H121M199 100H232"/>
+                <circle class="flow__pkt" r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M88 100H121"/></circle>
+                <circle class="flow__pkt" r="3.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M199 100H232"/></circle>
+                <text x="104" y="70" class="sm lbl">POST</text>
+                <text x="215" y="70" class="sm lbl">INSERT</text>
+                <g class="flow__sensor"><circle cx="49" cy="160" r="14"/><path d="M42 160c2-4 5 4 7 0s5 4 7 0"/></g>
+                <path class="flow__link flow__link--dash" d="M49 146V122"/>
+                <text x="78" y="164" class="sm lbl">capteurs · OLED SSD1306</text>
+              </svg>
+            </div>
+            <div class="project__body">
+              <p class="project__cat mono">IoT · Terminale STI2D SIN</p>
+              <h3 class="project__title">Ventilation connectée</h3>
+              <p class="project__desc">
+                Système de surveillance de la qualité de l’air : un ESP32 lit ses capteurs,
+                affiche les valeurs sur un écran OLED et les envoie en HTTP POST à un Raspberry Pi
+                qui les stocke en base et les expose sur un site web et une application.
+              </p>
+              <ul class="project__stack mono">
+                <li>ESP32</li><li>Raspberry Pi</li><li>PHP</li><li>MySQL</li><li>Wi-Fi / HTTP</li>
+              </ul>
+              <div class="project__links">
+                <button class="link" data-open="ventil">Détails du projet <span>→</span></button>
+                <a class="link link--muted" href="assets/docs/projet-ventilation-connectee.pdf" target="_blank" rel="noopener">Présentation PDF <span>↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-project="puccio">
+            <div class="project__visual project__visual--web" aria-hidden="true">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span class="mono">puccio-electricite.netlify.app</span></div>
+                <div class="browser__page">
+                  <div class="bp-hero"><b></b><b></b><s></s></div>
+                  <div class="bp-grid"><u></u><u></u><u></u></div>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <p class="project__cat mono">Développement web · Stage</p>
+              <h3 class="project__title">Site vitrine — PUCCIO Électricité</h3>
+              <p class="project__desc">
+                Création de A à Z du site d’une entreprise d’électricité : pages Réalisations,
+                Recrutement et Contact, design responsive, puis déploiement continu sur Netlify.
+              </p>
+              <ul class="project__stack mono">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li><li>Netlify</li>
+              </ul>
+              <div class="project__links">
+                <button class="link" data-open="puccio">Détails du projet <span>→</span></button>
+                <a class="link link--muted" href="https://puccio-electricite-test.netlify.app" target="_blank" rel="noopener">Voir le site <span>↗</span></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VEILLE ================= -->
+    <section class="section" id="veille">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num mono">05</span>
+          <h2 class="section__title">Veille techno</h2>
+          <p class="section__aside">Thème : vulnérabilités &amp; cybersécurité des infrastructures.</p>
+        </header>
+
+        <div class="veille">
+          <div class="veille__feed reveal">
+            <div class="feed__head mono">
+              <span>DATE</span><span>SUJET</span><span class="hide-sm">SÉVÉRITÉ</span>
+            </div>
+
+            <a class="feed__row" href="https://cyber.gouv.fr" target="_blank" rel="noopener">
+              <span class="mono feed__date">21.01.2026</span>
+              <span class="feed__main">
+                <b>Faille critique Cisco Unified Communications</b>
+                <span>CVE-2026-20045 — exécution de code à distance. Correctif à appliquer en priorité.</span>
+              </span>
+              <span class="sev sev--crit mono hide-sm">critique</span>
+            </a>
+
+            <a class="feed__row" href="https://www.it-connect.fr" target="_blank" rel="noopener">
+              <span class="mono feed__date">13.01.2026</span>
+              <span class="feed__main">
+                <b>Patch Tuesday de janvier</b>
+                <span>Microsoft corrige plusieurs failles zero-day sous Windows, dont certaines déjà exploitées.</span>
+              </span>
+              <span class="sev sev--high mono hide-sm">élevée</span>
+            </a>
+          </div>
+
+          <aside class="veille__sources reveal">
+            <p class="mono idcard__label">// mes sources</p>
+            <a href="https://cyber.gouv.fr/" target="_blank" rel="noopener"><b>ANSSI</b><span>Alertes &amp; bonnes pratiques officielles</span><i>↗</i></a>
+            <a href="https://www.it-connect.fr/" target="_blank" rel="noopener"><b>IT-Connect</b><span>Tutos &amp; actus sysadmin</span><i>↗</i></a>
+            <a href="https://www.zataz.com/" target="_blank" rel="noopener"><b>ZATAZ</b><span>Actu cybercriminalité</span><i>↗</i></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num mono">06</span>
+          <h2 class="section__title">Contact</h2>
+        </header>
+
+        <div class="contact__inner reveal">
+          <p class="contact__kicker">Un stage, une alternance, une question&nbsp;?</p>
+          <button class="contact__mail" id="copy-mail" data-mail="rwan.dacunha74@gmail.com" aria-label="Copier l'adresse e-mail">
+            <span>rwan.dacunha74<wbr>@gmail.com</span>
+            <span class="contact__copy mono" id="copy-label">copier</span>
+          </button>
+
+          <div class="contact__grid">
+            <a href="mailto:rwan.dacunha74@gmail.com" class="ccard">
+              <span class="mono">E-mail</span><b>Écrire un message</b><i>↗</i>
+            </a>
+            <a href="https://linkedin.com/in/rwan-da-cunha-b559bb3a7/" target="_blank" rel="noopener" class="ccard">
+              <span class="mono">LinkedIn</span><b>Rwan Da Cunha</b><i>↗</i>
+            </a>
+            <a href="tel:+33659193929" class="ccard">
+              <span class="mono">Téléphone</span><b>+33 6 59 19 39 29</b><i>↗</i>
+            </a>
+            <a href="assets/docs/cv-rwan-da-cunha.pdf" target="_blank" rel="noopener" class="ccard">
+              <span class="mono">CV</span><b>Télécharger (PDF)</b><i>↓</i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner mono">
+      <span>© <span id="year">2026</span> Rwan Da Cunha — BTS SIO SISR</span>
+      <span class="hide-sm">Fait main · HTML / CSS / JS · zéro framework</span>
+      <a href="#top">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <!-- ================= MODALE PROJET ================= -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <button class="icon-btn modal__close" data-close aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </dialog>
+
+  <!-- ================= TERMINAL ================= -->
+  <div class="term" id="term" role="dialog" aria-modal="false" aria-label="Terminal interactif" hidden>
+    <div class="term__bar">
+      <span class="term__dots"><i></i><i></i><i></i></span>
+      <span class="mono">rwan@sisr: ~</span>
+      <button class="term__close" id="term-close" aria-label="Fermer le terminal">×</button>
+    </div>
+    <div class="term__body mono" id="term-body">
+      <div id="term-out"></div>
+      <form class="term__line" id="term-form" autocomplete="off">
+        <label for="term-input" class="prompt">rwan@sisr:~$</label>
+        <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Commande">
+      </form>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
